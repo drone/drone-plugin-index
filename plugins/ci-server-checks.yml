@@ -1,0 +1,13 @@
+name: ci-server-checks
+author: iadminiserversupport
+description: Runs server health, uptime, load, memory, and disk checks during Drone pipeline runs.
+tags:
+  - monitoring
+  - server
+  - health
+  - linux
+  - cloud
+logo: https://raw.githubusercontent.com/iadminiserversupport/ci-server-checks/main/logo.svg
+repo: https://github.com/iadminiserversupport/ci-server-checks
+image: ghcr.io/iadminiserversupport/ci-server-checks:latest
+docs: https://github.com/iadminiserversupport/ci-server-checks/blob/main/DOCS.md
