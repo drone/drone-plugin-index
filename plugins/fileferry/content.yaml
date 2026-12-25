@@ -1,0 +1,81 @@
+title: FileFerry
+author: mikando
+tags:
+  - publish
+  - artifacts
+  - storage
+  - file-sharing
+logo: fileferry.svg
+repo: https://github.com/mikando/drone-fileferry
+image: https://hub.docker.com/r/drakan05/drone-fileferry
+license: MIT License
+readme: https://github.com/mikando/drone-fileferry/blob/main/README.md
+description: Share a build artifact or report through an expiring FileFerry link with optional password protection.
+example: |
+  kind: pipeline
+  type: docker
+  name: share-release
+
+  steps:
+    - name: package
+      image: alpine:3.22
+      commands:
+        - mkdir -p dist
+        - echo 'Example release' > dist/README.txt
+        - tar -czf dist/release.tar.gz -C dist README.txt
+
+    - name: share
+      image: drakan05/drone-fileferry:1.0.0
+      settings:
+        token:
+          from_secret: fileferry_token
+        file: dist/release.tar.gz
+        keep_for_days: 30
+        direct_download: false
+
+  trigger:
+    event:
+      - tag
+properties:
+  token:
+    type: string
+    defaultValue: ''
+    description: FileFerry upload token supplied from a pipeline secret.
+    secret: true
+    required: true
+  file:
+    type: string
+    defaultValue: ''
+    description: Path to one non-empty file relative to the workspace.
+    secret: false
+    required: true
+  keep_for_days:
+    type: number
+    defaultValue: 1
+    description: Number of days to keep the file, from 1 to 365.
+    secret: false
+    required: false
+  direct_download:
+    type: boolean
+    defaultValue: false
+    description: Skip the landing page when possible. Password protection still applies.
+    secret: false
+    required: false
+  password:
+    type: string
+    defaultValue: ''
+    description: Optional download password supplied from a separate secret.
+    secret: true
+    required: false
+  logo_url:
+    type: string
+    defaultValue: ''
+    description: Public HTTPS image URL for the download page.
+    secret: false
+    required: false
+  output_file:
+    type: string
+    defaultValue: ''
+    description: New file name in the workspace root for the private download link. Omit to use Shared files in FileFerry.
+    secret: false
+    required: false
